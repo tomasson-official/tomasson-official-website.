@@ -7,373 +7,42 @@
   <meta name="description" content="TOMASSON — Independent electronic music project. A journey through sound, memories and emotion.">
   <title>TOMASSON — Official Website</title>
   <style>
-    :root {
-      color-scheme: dark;
-      --pink: #ff35e8;
-      --violet: #a65cff;
-      --blue: #258bff;
-      --white: #f7f4ff;
-      --muted: #c7bfd8;
+    :root{color-scheme:dark;--pink:#ff35e8;--white:#f7f4ff;--muted:#c7bfd8}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;background:#05030b}
+    body{margin:0;min-width:320px;color:var(--white);background:#05030b;font-family:Inter,"Segoe UI",Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    .site-header{position:absolute;z-index:20;inset:0 0 auto;min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 clamp(22px,4.3vw,72px);background:rgba(0,0,0,.9);border-bottom:1px solid rgba(228,120,255,.38)}
+    .brand{display:block;flex:0 0 auto;width:clamp(180px,19vw,320px);line-height:0}.brand img{display:block;width:100%;height:auto}
+    .header-right{display:flex;align-items:center;gap:clamp(14px,2vw,30px)}
+    .main-nav{display:flex;align-items:center;gap:clamp(15px,2.7vw,43px)}
+    .main-nav a{position:relative;padding:11px 2px;color:rgba(255,255,255,.9);font-size:12px;font-weight:700;letter-spacing:.17em;white-space:nowrap;transition:color .2s,text-shadow .2s}
+    .main-nav a:hover,.main-nav a.active{color:#fff;text-shadow:0 0 12px var(--pink)}
+    .main-nav a.active:before{content:"";position:absolute;inset:0 -14px;border:1px solid rgba(255,91,242,.95);border-radius:24px;box-shadow:0 0 8px var(--pink),inset 0 0 8px rgba(255,53,232,.18)}
+    .language{position:relative;flex:0 0 auto}
+    .language-toggle{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid rgba(224,104,255,.65);border-radius:22px;background:rgba(8,5,18,.88);color:#fff;font:inherit;font-size:12px;cursor:pointer}
+    .language-menu{position:absolute;top:calc(100% + 10px);right:0;display:none;min-width:220px;padding:7px;border:1px solid rgba(229,90,255,.8);border-radius:13px;background:rgba(8,5,18,.97);box-shadow:0 0 24px rgba(209,47,255,.25)}
+    .language.open .language-menu{display:block}
+    .language-option{display:flex;width:100%;gap:10px;align-items:center;padding:11px 10px;border:0;border-radius:8px;background:transparent;color:#fff;text-align:left;font:inherit;font-size:13px;cursor:pointer}
+    .language-option:hover,.language-option[aria-pressed="true"]{background:rgba(205,67,255,.17)}
+    .language-option .check{margin-left:auto}
+    .menu-toggle{display:none;border:1px solid rgba(224,104,255,.55);border-radius:10px;background:rgba(8,5,18,.8);color:#fff;padding:9px 11px;font-size:19px;cursor:pointer}
+    .hero{min-height:100svh;padding-top:76px;background:#03020a url("assets/home-hero-clean.webp") center center/cover no-repeat;position:relative}
+    .hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.08),transparent 16%,transparent 86%,rgba(3,2,10,.18))}
+    .next-section{min-height:240px;display:grid;place-items:center;padding:70px 24px;border-top:1px solid rgba(224,120,255,.2);background:#05030b;text-align:center}
+    .next-section p{color:var(--muted);letter-spacing:.12em;font-size:12px}
+    @media(max-width:850px){
+      .site-header{min-height:70px;padding-inline:20px}.header-right{gap:12px}.menu-toggle{display:block}
+      .main-nav{display:none;position:absolute;top:70px;left:12px;right:12px;padding:18px;flex-direction:column;align-items:stretch;gap:6px;border:1px solid rgba(225,100,255,.55);border-radius:14px;background:rgba(5,3,13,.98)}
+      .main-nav.open{display:flex}.main-nav a{padding:12px;text-align:center}.main-nav a.active:before{inset:2px 20%}
+      .hero{padding-top:70px;min-height:100svh;background-position:center center}
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; background: #05030b; }
-    body {
-      margin: 0;
-      min-width: 320px;
-      color: var(--white);
-      background: #05030b;
-      font-family: Inter, "Segoe UI", Arial, sans-serif;
-    }
-    a { color: inherit; text-decoration: none; }
-    .site-header {
-      position: absolute;
-      z-index: 10;
-      inset: 0 0 auto;
-      min-height: 78px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-      padding: 0 clamp(22px, 5.2vw, 86px);
-      border-bottom: 1px solid rgba(228, 120, 255, .38);
-      background: linear-gradient(180deg, rgba(4, 2, 10, .88), rgba(4, 2, 10, .3));
-      backdrop-filter: blur(12px);
-    }
-    .brand {
-      flex: 0 0 auto;
-      font-size: clamp(22px, 2.1vw, 34px);
-      font-weight: 950;
-      font-style: italic;
-      letter-spacing: -.075em;
-      transform: skewX(-9deg);
-      color: transparent;
-      background: linear-gradient(110deg, #fff 8%, #a9a8ff 22%, #fff 35%, #d3a1ff 52%, #fff 68%, #8ecbff 84%, #fff);
-      background-clip: text;
-      -webkit-background-clip: text;
-      filter: drop-shadow(0 0 9px rgba(199, 117, 255, .55));
-      text-shadow: 0 0 22px rgba(194, 89, 255, .2);
-    }
-    .header-right { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 38px); }
-    .main-nav { display: flex; align-items: center; gap: clamp(15px, 2.7vw, 43px); }
-    .main-nav a {
-      position: relative;
-      padding: 11px 2px;
-      color: rgba(255,255,255,.88);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .17em;
-      white-space: nowrap;
-      transition: color .2s ease, text-shadow .2s ease;
-    }
-    .main-nav a:hover, .main-nav a.active {
-      color: #fff;
-      text-shadow: 0 0 12px var(--pink);
-    }
-    .main-nav a.active::before {
-      content: "";
-      position: absolute;
-      inset: 0 -14px;
-      border: 1px solid rgba(255, 91, 242, .95);
-      border-radius: 24px;
-      box-shadow: 0 0 8px var(--pink), inset 0 0 8px rgba(255, 53, 232, .18);
-    }
-    .language { position: relative; flex: 0 0 auto; }
-    .language-toggle {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 12px;
-      border: 1px solid rgba(224, 104, 255, .65);
-      border-radius: 22px;
-      background: rgba(8, 5, 18, .88);
-      color: #fff;
-      font: inherit;
-      font-size: 12px;
-      cursor: pointer;
-      box-shadow: 0 0 13px rgba(213, 56, 255, .18);
-    }
-    .language-menu {
-      position: absolute;
-      top: calc(100% + 10px);
-      right: 0;
-      display: none;
-      min-width: 220px;
-      padding: 7px;
-      border: 1px solid rgba(229, 90, 255, .8);
-      border-radius: 13px;
-      background: rgba(8, 5, 18, .97);
-      box-shadow: 0 0 24px rgba(209, 47, 255, .25);
-    }
-    .language.open .language-menu { display: block; }
-    .language-option {
-      display: flex;
-      width: 100%;
-      gap: 10px;
-      align-items: center;
-      padding: 11px 10px;
-      border: 0;
-      border-radius: 8px;
-      background: transparent;
-      color: #fff;
-      text-align: left;
-      font: inherit;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .language-option:hover, .language-option[aria-pressed="true"] { background: rgba(205, 67, 255, .17); }
-    .language-option .check { margin-left: auto; }
-    .menu-toggle {
-      display: none;
-      border: 1px solid rgba(224,104,255,.55);
-      border-radius: 10px;
-      background: rgba(8,5,18,.8);
-      color: #fff;
-      padding: 9px 11px;
-      font-size: 19px;
-    }
-
-    .hero {
-      isolation: isolate;
-      position: relative;
-      min-height: max(760px, 100svh);
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-      padding: 150px 24px 110px;
-      text-align: center;
-      background:
-        radial-gradient(ellipse at 8% 45%, rgba(190, 0, 255, .28), transparent 27%),
-        radial-gradient(ellipse at 94% 43%, rgba(0, 108, 255, .3), transparent 28%),
-        radial-gradient(ellipse at 50% 76%, rgba(120, 0, 180, .15), transparent 35%),
-        linear-gradient(180deg, #05030b 0%, #090416 58%, #03020a 100%);
-    }
-    .nebula {
-      position: absolute;
-      z-index: -2;
-      width: 48vw;
-      height: 44vw;
-      max-height: 700px;
-      border-radius: 50%;
-      filter: blur(65px);
-      opacity: .52;
-      pointer-events: none;
-    }
-    .nebula.left { left: -23vw; top: 12%; background: radial-gradient(circle, #e000ff 0, #6d12a8 30%, transparent 68%); }
-    .nebula.right { right: -24vw; top: 13%; background: radial-gradient(circle, #087cff 0, #142e9e 34%, transparent 68%); }
-    .stars {
-      position: absolute;
-      z-index: -1;
-      inset: 0;
-      opacity: .7;
-      background-image:
-        radial-gradient(2px 2px at 12% 22%, #fff 50%, transparent 60%),
-        radial-gradient(1px 1px at 23% 39%, #fff 50%, transparent 60%),
-        radial-gradient(2px 2px at 77% 19%, #fff 50%, transparent 60%),
-        radial-gradient(1px 1px at 89% 36%, #fff 50%, transparent 60%),
-        radial-gradient(1px 1px at 65% 53%, #fff 50%, transparent 60%),
-        radial-gradient(2px 2px at 34% 15%, #fff 50%, transparent 60%);
-    }
-    .hero-content { width: min(100%, 1120px); margin: auto; }
-    .emblem {
-      position: relative;
-      width: min(76vw, 850px);
-      aspect-ratio: 2.15 / 1;
-      margin: 0 auto 15px;
-      display: grid;
-      place-items: center;
-    }
-    .disc {
-      position: absolute;
-      width: 42%;
-      aspect-ratio: 1;
-      top: 1%;
-      left: 29%;
-      border-radius: 50%;
-      background:
-        conic-gradient(from 10deg, #ff52e8, #5e8dff, #fff, #d84bff, #42d9ff, #f8b2ff, #6b4bff, #ff52e8);
-      box-shadow: 0 0 24px rgba(190, 94, 255, .75), 0 0 70px rgba(95, 45, 255, .3);
-      opacity: .9;
-    }
-    .disc::before {
-      content: "";
-      position: absolute;
-      inset: 4%;
-      border-radius: 50%;
-      background: radial-gradient(circle, #080512 0 4%, transparent 4.5%), conic-gradient(from 90deg, transparent, rgba(255,255,255,.7), transparent 20%, rgba(255,255,255,.4), transparent 65%);
-      mix-blend-mode: screen;
-    }
-    .orbit {
-      position: absolute;
-      width: 96%;
-      height: 29%;
-      top: 46%;
-      left: 2%;
-      border: 5px solid transparent;
-      border-top-color: #ff48ef;
-      border-bottom-color: #b54bff;
-      border-radius: 50%;
-      transform: rotate(-8deg);
-      filter: drop-shadow(0 0 8px #fa28ef) drop-shadow(0 0 18px #8d32ff);
-    }
-    .hero-logo {
-      position: relative;
-      z-index: 2;
-      margin: 0;
-      padding: 0 2%;
-      font-size: clamp(48px, 10.4vw, 142px);
-      line-height: .95;
-      font-weight: 1000;
-      font-style: italic;
-      letter-spacing: -.085em;
-      transform: skewX(-8deg);
-      color: transparent;
-      background: linear-gradient(180deg, #fff 0%, #b9c9ff 17%, #fff 29%, #7775a8 43%, #fff 54%, #c8a6ff 69%, #fff 80%, #8986b8 100%);
-      background-clip: text;
-      -webkit-background-clip: text;
-      -webkit-text-stroke: 1px rgba(255,255,255,.72);
-      filter: drop-shadow(0 5px 0 #35204e) drop-shadow(0 0 12px rgba(206, 130, 255, .95));
-      white-space: nowrap;
-    }
-    .smiley {
-      position: absolute;
-      z-index: 3;
-      width: clamp(54px, 9vw, 112px);
-      aspect-ratio: 1;
-      right: 16%;
-      top: -2%;
-      display: grid;
-      place-items: center;
-      border: 3px solid #e6d9ff;
-      border-radius: 50%;
-      color: #100a1b;
-      font-size: clamp(35px, 6vw, 76px);
-      line-height: 1;
-      background: radial-gradient(circle at 30% 22%, #fff, #c9b5ff 34%, #60528d 70%, #fff 100%);
-      box-shadow: 0 0 18px #d85cff, inset 0 0 13px #fff;
-      transform: rotate(-8deg);
-    }
-    .eyebrow {
-      margin: 0 auto;
-      color: #fff;
-      font-size: clamp(11px, 1.35vw, 17px);
-      font-weight: 600;
-      letter-spacing: .42em;
-      line-height: 1.8;
-    }
-    .neon-rule {
-      width: min(760px, 76vw);
-      height: 1px;
-      margin: 24px auto 20px;
-      background: linear-gradient(90deg, transparent, #a43cff, #ff43eb, #4a83ff, transparent);
-      box-shadow: 0 0 12px #d535ff;
-    }
-    .tagline {
-      margin: 0 auto;
-      max-width: 900px;
-      color: rgba(255,255,255,.92);
-      font-size: clamp(12px, 1.3vw, 17px);
-      font-style: italic;
-      font-weight: 600;
-      letter-spacing: .26em;
-      line-height: 2;
-    }
-    .horizon {
-      position: absolute;
-      z-index: -1;
-      left: -10%;
-      right: -10%;
-      bottom: -25%;
-      height: 48%;
-      border-radius: 50% 50% 0 0 / 40% 40% 0 0;
-      border-top: 3px solid rgba(255, 111, 255, .95);
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.85), rgba(255,40,230,.45) 2%, transparent 18%),
-        radial-gradient(ellipse at 50% 0%, rgba(161,45,255,.42), transparent 47%),
-        linear-gradient(180deg, rgba(24, 10, 63, .7), #03020a 58%);
-      box-shadow: 0 -7px 24px rgba(255, 40, 232, .7), 0 -20px 70px rgba(65, 74, 255, .35);
-      transform: perspective(600px) rotateX(7deg);
-    }
-    .horizon::before {
-      content: "";
-      position: absolute;
-      inset: 5% 0 0;
-      opacity: .65;
-      background: repeating-linear-gradient(176deg, transparent 0 15px, rgba(148,104,255,.12) 16px, transparent 18px);
-      mask-image: linear-gradient(to bottom, #000, transparent 65%);
-    }
-    .scroll-cue {
-      position: absolute;
-      bottom: 26px;
-      left: 50%;
-      transform: translateX(-50%);
-      color: rgba(255,255,255,.55);
-      font-size: 9px;
-      letter-spacing: .3em;
-      text-transform: uppercase;
-    }
-    .next-section {
-      min-height: 240px;
-      display: grid;
-      place-items: center;
-      padding: 70px 24px;
-      border-top: 1px solid rgba(224, 120, 255, .2);
-      background: #05030b;
-      text-align: center;
-    }
-    .next-section p { color: var(--muted); letter-spacing: .12em; font-size: 12px; }
-    @media (max-width: 850px) {
-      .site-header { min-height: 70px; padding-inline: 22px; }
-      .header-right { gap: 12px; }
-      .menu-toggle { display: block; }
-      .main-nav {
-        display: none;
-        position: absolute;
-        top: 70px;
-        left: 12px;
-        right: 12px;
-        padding: 18px;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 6px;
-        border: 1px solid rgba(225, 100, 255, .55);
-        border-radius: 14px;
-        background: rgba(5, 3, 13, .97);
-      }
-      .main-nav.open { display: flex; }
-      .main-nav a { padding: 12px; text-align: center; }
-      .main-nav a.active::before { inset: 2px 20%; }
-      .hero { min-height: 100svh; padding-top: 130px; }
-      .emblem { width: min(90vw, 700px); }
-      .eyebrow { letter-spacing: .28em; }
-      .tagline { letter-spacing: .16em; }
-      .horizon { height: 38%; bottom: -17%; }
-    }
-    @media (max-width: 480px) {
-      .brand { font-size: 23px; }
-      .site-header { padding-inline: 16px; }
-      .language-toggle { padding: 8px 9px; }
-      .language-toggle .globe { display: none; }
-      .hero { min-height: 760px; padding-inline: 15px; }
-      .emblem { width: 96vw; }
-      .hero-logo { font-size: clamp(42px, 11vw, 58px); }
-      .disc { width: 48%; left: 26%; }
-      .orbit { border-width: 3px; }
-      .smiley { right: 9%; }
-      .eyebrow { max-width: 300px; font-size: 10px; letter-spacing: .2em; }
-      .tagline { font-size: 11px; letter-spacing: .11em; }
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .orbit { animation: orbit-glow 5s ease-in-out infinite alternate; }
-      @keyframes orbit-glow {
-        from { filter: drop-shadow(0 0 6px #fa28ef) drop-shadow(0 0 12px #8d32ff); }
-        to { filter: drop-shadow(0 0 12px #fa28ef) drop-shadow(0 0 24px #8d32ff); }
-      }
-    }
+    @media(max-width:480px){.brand{width:170px}.site-header{padding-inline:14px}.language-toggle{padding:8px 9px}.language-toggle .globe{display:none}.hero{background-position:center center}}
   </style>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="TOMASSON home">TOMASSON</a>
+    <a class="brand" href="#home" aria-label="TOMASSON home"><img src="assets/tomasson-wordmark.webp" alt="TOMASSON"></a>
     <div class="header-right">
       <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
@@ -385,9 +54,7 @@
         <a href="#contact" data-en="CONTACT" data-pt="CONTATO">CONTACT</a>
       </nav>
       <div class="language" id="language">
-        <button class="language-toggle" id="languageToggle" aria-haspopup="true" aria-expanded="false">
-          <span class="globe" aria-hidden="true">◎</span><span id="languageCode">EN</span><span aria-hidden="true">⌄</span>
-        </button>
+        <button class="language-toggle" id="languageToggle" aria-haspopup="true" aria-expanded="false"><span class="globe" aria-hidden="true">◎</span><span id="languageCode">EN</span><span aria-hidden="true">⌄</span></button>
         <div class="language-menu">
           <button class="language-option" type="button" data-lang="en" aria-pressed="true"><span>🇬🇧</span><span>EN — English</span><span class="check">✓</span></button>
           <button class="language-option" type="button" data-lang="pt-BR" aria-pressed="false"><span>🇧🇷</span><span>PT-BR — Português (Brasil)</span><span class="check"></span></button>
@@ -395,80 +62,30 @@
       </div>
     </div>
   </header>
-
   <main>
-    <section class="hero" id="home" aria-label="TOMASSON home">
-      <div class="nebula left"></div><div class="nebula right"></div><div class="stars"></div>
-      <div class="hero-content">
-        <div class="emblem" aria-label="TOMASSON visual identity">
-          <div class="disc"></div><div class="orbit"></div>
-          <h1 class="hero-logo">TOMASSON</h1>
-          <div class="smiley" aria-hidden="true">☺</div>
-        </div>
-        <p class="eyebrow" data-en="INDEPENDENT ELECTRONIC MUSIC PROJECT" data-pt="PROJETO INDEPENDENTE DE MÚSICA ELETRÔNICA">INDEPENDENT ELECTRONIC MUSIC PROJECT</p>
-        <div class="neon-rule"></div>
-        <p class="tagline" data-en="A JOURNEY THROUGH SOUND, MEMORIES AND EMOTION.<br>INSPIRED BY THE PAST, CREATED FOR THE FUTURE." data-pt="UMA JORNADA POR SONS, MEMÓRIAS E EMOÇÕES.<br>INSPIRADO PELO PASSADO, CRIADO PARA O FUTURO.">A JOURNEY THROUGH SOUND, MEMORIES AND EMOTION.<br>INSPIRED BY THE PAST, CREATED FOR THE FUTURE.</p>
-      </div>
-      <div class="horizon"></div>
-      <div class="scroll-cue" data-en="SCROLL TO EXPLORE" data-pt="ROLE PARA EXPLORAR">SCROLL TO EXPLORE</div>
-    </section>
-
+    <section class="hero" id="home" aria-label="TOMASSON home"></section>
     <section class="next-section" id="about"><p data-en="ABOUT — CONTENT COMING SOON" data-pt="SOBRE — CONTEÚDO EM BREVE">ABOUT — CONTENT COMING SOON</p></section>
     <section class="next-section" id="eras"><p data-en="THE ERAS — CONTENT COMING SOON" data-pt="AS ERAS — CONTEÚDO EM BREVE">THE ERAS — CONTENT COMING SOON</p></section>
     <section class="next-section" id="music"><p data-en="MUSIC — COMING SOON" data-pt="MÚSICA — EM BREVE">MUSIC — COMING SOON</p></section>
     <section class="next-section" id="visuals"><p data-en="VISUALS — CONTENT COMING SOON" data-pt="VISUAIS — CONTEÚDO EM BREVE">VISUALS — CONTENT COMING SOON</p></section>
     <section class="next-section" id="contact"><p data-en="CONTACT — DETAILS COMING SOON" data-pt="CONTATO — DETALHES EM BREVE">CONTACT — DETAILS COMING SOON</p></section>
   </main>
-
   <script>
-    const language = document.getElementById('language');
-    const languageToggle = document.getElementById('languageToggle');
-    const languageOptions = [...document.querySelectorAll('.language-option')];
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-
-    languageToggle.addEventListener('click', () => {
-      const isOpen = language.classList.toggle('open');
-      languageToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-
-    languageOptions.forEach(option => {
-      option.addEventListener('click', () => {
-        const lang = option.dataset.lang;
-        document.documentElement.lang = lang;
-        document.getElementById('languageCode').textContent = lang === 'pt-BR' ? 'PT-BR' : 'EN';
-        document.querySelectorAll('[data-en][data-pt]').forEach(el => {
-          el.innerHTML = lang === 'pt-BR' ? el.dataset.pt : el.dataset.en;
-        });
-        languageOptions.forEach(item => {
-          const selected = item === option;
-          item.setAttribute('aria-pressed', String(selected));
-          item.querySelector('.check').textContent = selected ? '✓' : '';
-        });
-        language.classList.remove('open');
-        languageToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-
-    menuToggle.addEventListener('click', () => {
-      const isOpen = mainNav.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
-    });
-
-    mainNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mainNav.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-
-    document.addEventListener('click', event => {
-      if (!language.contains(event.target)) {
-        language.classList.remove('open');
-        languageToggle.setAttribute('aria-expanded', 'false');
-      }
-    });
+    const language=document.getElementById('language');
+    const languageToggle=document.getElementById('languageToggle');
+    const languageOptions=[...document.querySelectorAll('.language-option')];
+    const menuToggle=document.getElementById('menuToggle');
+    const mainNav=document.getElementById('mainNav');
+    languageToggle.addEventListener('click',()=>{const open=language.classList.toggle('open');languageToggle.setAttribute('aria-expanded',String(open));});
+    languageOptions.forEach(option=>option.addEventListener('click',()=>{
+      const lang=option.dataset.lang;document.documentElement.lang=lang;document.getElementById('languageCode').textContent=lang==='pt-BR'?'PT-BR':'EN';
+      document.querySelectorAll('[data-en][data-pt]').forEach(el=>el.innerHTML=lang==='pt-BR'?el.dataset.pt:el.dataset.en);
+      languageOptions.forEach(item=>{const selected=item===option;item.setAttribute('aria-pressed',String(selected));item.querySelector('.check').textContent=selected?'✓':'';});
+      language.classList.remove('open');languageToggle.setAttribute('aria-expanded','false');
+    }));
+    menuToggle.addEventListener('click',()=>{const open=mainNav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');});
+    mainNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{mainNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');}));
+    document.addEventListener('click',event=>{if(!language.contains(event.target)){language.classList.remove('open');languageToggle.setAttribute('aria-expanded','false');}});
   </script>
 </body>
 </html>
