@@ -10,74 +10,126 @@
 .site-header{height:78px;position:fixed;z-index:100;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 clamp(18px,4vw,64px);background:rgba(4,2,9,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.brand img{display:block;width:clamp(140px,15vw,220px);height:auto;max-height:50px;object-fit:contain}.header-right{display:flex;align-items:center;gap:clamp(14px,2vw,30px)}.main-nav{display:flex;align-items:center;gap:clamp(12px,2vw,30px)}.main-nav a{font-size:11px;font-weight:850;letter-spacing:.13em;padding:11px 12px;border:1px solid transparent;border-radius:7px;white-space:nowrap;transition:.2s}.main-nav a:hover,.main-nav a.active{border-color:var(--pink);box-shadow:0 0 8px var(--pink),inset 0 0 8px #ff35df33;text-shadow:0 0 10px var(--pink)}.language{display:flex;gap:5px}.language button{background:#090512;border:1px solid #d95bff;border-radius:5px;color:#fff;padding:6px 9px;font-size:10px;font-weight:800;cursor:pointer}.language button[aria-pressed=true]{background:#d52cff2b;box-shadow:0 0 10px #d52cff88}.menu-toggle{display:none;background:#090512;color:white;border:1px solid var(--pink);border-radius:7px;padding:8px 11px;font-size:18px}
 .hero{height:min(900px,100svh);min-height:650px;padding-top:78px;position:relative;display:grid;place-items:center;overflow:hidden;background:#030108}.hero-art{position:absolute;inset:78px 0 0;width:100%;height:calc(100% - 78px);object-fit:cover;object-position:center}.hero:after{content:"";position:absolute;inset:78px 0 0;background:linear-gradient(90deg,#05020a22,transparent 20%,transparent 80%,#05020a22);pointer-events:none}.hero-scroll{position:absolute;bottom:28px;z-index:2;font-size:28px;color:white;text-shadow:0 0 15px var(--pink);animation:bob 1.8s infinite}@keyframes bob{50%{transform:translateY(7px)}}
 .section{position:relative;min-height:690px;padding:125px clamp(22px,6vw,90px) 100px;overflow:hidden;border-top:1px solid var(--line);background:radial-gradient(ellipse at 50% 0%,#32104c66,transparent 55%),#07040e}.inner{max-width:var(--max);margin:auto}.section-heading{text-align:center;margin:0 auto 48px}.section-kicker{font-size:10px;letter-spacing:.38em;font-weight:850;color:#efa7ff;text-transform:uppercase}.section-title{font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-.045em;font-weight:950;font-style:italic;text-transform:uppercase;margin:12px 0 10px;text-shadow:0 0 18px #b54cff55}.section-subtitle{font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:#e8dff2}.section-intro{font-size:14px;line-height:1.9;color:var(--muted);max-width:700px;margin:15px auto 0}
-/* ABOUT */
-.about-layout{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(35px,7vw,100px);align-items:center;max-width:1120px;margin:auto}.chrome-smiley{width:min(34vw,390px);aspect-ratio:1;border-radius:50%;margin:auto;position:relative;background:radial-gradient(circle at 32% 25%,#fff 0 2%,#c5d7ff 5%,#5c4a9d 12%,#080713 27%,#b8c4ed 32%,#21162e 42%,#f7e9ff 52%,#37304f 60%,#090611 72%);box-shadow:inset -22px -25px 35px #000, inset 10px 8px 20px #fff9,0 0 35px #b64cff99,0 0 85px #2e82ff44}.chrome-smiley:before{content:"";position:absolute;inset:8%;border-radius:50%;border:2px solid #f5eaff99;box-shadow:inset 0 0 22px #d3b8ff99,0 0 18px #ec8cff88}.eyes{position:absolute;top:31%;left:29%;width:14%;height:27%;border-radius:50%;background:linear-gradient(90deg,#080611,#fff 22%,#111 42%,#020107);transform:rotate(8deg);box-shadow:0 0 9px #fff}.eyes.right{left:62%;transform:rotate(-8deg)}.smile{position:absolute;left:27%;top:53%;width:48%;height:24%;border-bottom:9px solid #f4eaff;border-radius:0 0 60% 60%;filter:drop-shadow(0 0 7px #fff) drop-shadow(0 0 15px #d34cff);transform:rotate(-4deg)}.about-copy h3{font-size:clamp(17px,2vw,24px);letter-spacing:.23em;text-transform:uppercase;margin:0 0 20px}.about-copy p{color:#ded5e8;line-height:1.9;font-size:14px;margin:0 0 17px}.about-traits{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:30px}.trait{text-align:center;padding:15px 8px;border-top:1px solid var(--line);color:#f5eaff}.trait b{display:block;font-size:22px;color:#fff;text-shadow:0 0 14px var(--pink);margin-bottom:8px}.trait span{font-size:9px;letter-spacing:.2em;font-weight:800}
+
+/* ABOUT — approved minimal black / chrome composition */
+.about-section{
+  min-height:690px;
+  padding-top:115px;
+  padding-bottom:95px;
+  background:
+    radial-gradient(ellipse at 88% 90%,#8e32ff26,transparent 36%),
+    radial-gradient(ellipse at 82% 75%,#35105a22,transparent 34%),
+    #050508;
+}
+.about-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr);
+  align-items:center;
+  gap:clamp(24px,5vw,76px);
+  max-width:1380px;
+  margin:auto;
+}
+.about-copy{text-align:left;position:relative;z-index:2}
+.about-copy .section-title{
+  text-align:left;
+  font-style:normal;
+  font-weight:350;
+  letter-spacing:.01em;
+  font-size:clamp(54px,6vw,88px);
+  margin:0 0 22px;
+  text-shadow:none;
+}
+.about-lead{
+  max-width:760px;
+  font-size:clamp(19px,2vw,29px);
+  line-height:1.42;
+  color:#f5f2fa;
+  margin:0 0 54px;
+  letter-spacing:-.015em;
+}
+.genre-heading{
+  font-size:clamp(20px,2.2vw,30px);
+  letter-spacing:.19em;
+  font-weight:450;
+  margin:0 0 20px;
+}
+.genre-list{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.genre-list li{
+  display:flex;align-items:center;gap:20px;
+  font-size:clamp(17px,1.8vw,27px);
+  line-height:1.25;color:#f5f2fa;
+}
+.genre-list li:before{
+  content:"✦";color:#fff;font-size:25px;
+  text-shadow:0 0 12px #d8baff;flex:0 0 24px;
+}
+.about-art{
+  width:100%;max-width:500px;justify-self:end;
+  aspect-ratio:1/1.1;object-fit:contain;
+  filter:drop-shadow(0 0 24px #8b4cff66);
+}
 /* ERAS */
 .eras{background:radial-gradient(ellipse at 50% 30%,#24115b99,transparent 65%),#05030a}.era-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.era-card{position:relative;min-height:390px;border-radius:15px;overflow:hidden;background:#090512;border:1px solid var(--pink);box-shadow:0 0 14px #ff25d955,inset 0 0 16px #ff25d922;transition:transform .25s,box-shadow .25s}.era-card:nth-child(2){border-color:#a45cff;box-shadow:0 0 14px #a45cff66,inset 0 0 16px #a45cff22}.era-card:nth-child(3){border-color:#278dff;box-shadow:0 0 14px #278dff66,inset 0 0 16px #278dff22}.era-card:hover{transform:translateY(-7px);box-shadow:0 0 30px #ff25d988}.era-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.83}.era-card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#05020a22 0%,transparent 42%,#05020aee 100%)}.era-content{position:absolute;z-index:1;inset:0;padding:26px 22px;display:flex;flex-direction:column;justify-content:space-between;text-align:center}.era-number{font-size:12px;letter-spacing:.25em;font-weight:850}.era-name{font-size:clamp(20px,2.3vw,30px);font-weight:950;font-style:italic;text-transform:uppercase;text-shadow:0 0 12px #d65aff}.era-tag{font-size:10px;letter-spacing:.2em;font-weight:800}
-/* MUSIC */
-.music-layout{display:grid;grid-template-columns:1fr minmax(260px,1.2fr) 1fr;gap:25px;align-items:center;max-width:1120px;margin:auto}.turntable{height:330px;border:1px solid #9d55db;border-radius:12px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 50%,#c9aaff22,transparent 38%),linear-gradient(135deg,#10091e,#030208);box-shadow:0 0 24px #8d32c955,inset 0 0 25px #7b35c733}.turntable:before{content:"";position:absolute;width:290px;aspect-ratio:1;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);background:repeating-radial-gradient(circle,#0b0713 0 3px,#9c8ab8 4px 5px,#171021 6px 8px);box-shadow:0 0 30px #bb7dff88,0 0 60px #4e8dff44}.turntable:after{content:"";position:absolute;width:72px;aspect-ratio:1;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#f7dfff,#a74dff 30%,#090512 70%);box-shadow:0 0 20px #d65aff}.deck-label{position:absolute;z-index:2;top:17px;left:18px;font-size:9px;letter-spacing:.25em;color:#e6d3ff}.deck-arm{position:absolute;z-index:3;width:120px;height:5px;background:linear-gradient(90deg,#fff,#9287b9,#fff);right:26px;top:60px;transform:rotate(43deg);transform-origin:right center;box-shadow:0 0 8px #fff}.music-center{text-align:center;padding:25px 0}.coming{font-family:monospace;font-size:clamp(22px,3vw,36px);font-weight:900;letter-spacing:.14em;color:#ff8aff;text-shadow:0 0 8px #ff3bff,0 0 24px #b500ff;margin:32px 0}.orbital{width:230px;height:75px;border:1px solid #f0c5ff;border-radius:50%;margin:0 auto 35px;transform:perspective(180px) rotateX(58deg);box-shadow:0 0 12px #d84cff,inset 0 0 12px #d84cff}.platforms{display:flex;justify-content:center;gap:28px;flex-wrap:wrap}.platforms a{font-size:10px;letter-spacing:.18em;font-weight:850;padding:10px 12px;border-bottom:1px solid var(--pink);transition:.2s}.platforms a:hover{color:#ffbaff;text-shadow:0 0 12px var(--pink)}
+
+/* MUSIC — approved central coming-soon layout with chrome deck artwork */
+.music-layout{display:grid;grid-template-columns:minmax(150px,.72fr) minmax(300px,1.2fr) minmax(150px,.72fr);gap:22px;align-items:center;max-width:1180px;margin:auto}
+.music-deck{height:330px;width:100%;object-fit:cover;border:1px solid #a85cff;border-radius:10px;box-shadow:0 0 22px #a23dff55}
+.music-center{text-align:center;padding:25px 0;min-height:330px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.coming{font-family:monospace;font-size:clamp(24px,3.2vw,42px);font-weight:900;letter-spacing:.12em;color:#ff8aff;text-shadow:0 0 8px #ff3bff,0 0 24px #b500ff;margin:24px 0}
+.orbital{width:220px;height:75px;border:1px solid #f0c5ff;border-radius:50%;margin:0 auto 30px;transform:perspective(180px) rotateX(58deg);box-shadow:0 0 12px #d84cff,inset 0 0 12px #d84cff}
+.platforms{display:flex;justify-content:center;gap:26px;flex-wrap:wrap}
+.platforms a{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:10px;letter-spacing:.18em;font-weight:850;padding:8px 9px;transition:.2s}
+.platforms a:hover{color:#ffbaff;text-shadow:0 0 12px var(--pink)}
+.platform-icon{font-size:27px;line-height:1;color:#fff;text-shadow:0 0 12px #d84cff}
 /* VISUALS */
-.visual-grid{display:grid;grid-template-columns:1.2fr .8fr 1fr 1fr;gap:14px}.visual-tile{height:290px;position:relative;overflow:hidden;border:1px solid #9c72c9;background:#0c0715;box-shadow:0 0 15px #a23dff33}.visual-tile img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.visual-tile:hover img{transform:scale(1.07)}.visual-tile span{position:absolute;bottom:0;left:0;right:0;padding:14px 12px;background:linear-gradient(transparent,#05020af0);font-size:10px;font-weight:850;letter-spacing:.22em}.visual-tags{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:28px}.visual-tags span{border:1px solid #c56aff99;border-radius:5px;padding:9px 16px;font-size:9px;letter-spacing:.2em;font-weight:850;box-shadow:0 0 8px #a23dff22}
-/* CONTACT */
-.contact{background:radial-gradient(ellipse at 50% 45%,#32104b88,transparent 62%),#05020a}.contact-cards{display:grid;grid-template-columns:repeat(2,minmax(240px,1fr));gap:24px;max-width:850px;margin:55px auto 35px}.contact-card{padding:28px 22px;border:1px solid var(--pink);border-radius:12px;text-align:center;box-shadow:0 0 17px #ff25d966,inset 0 0 20px #ff25d911;background:#0b0613a8}.contact-card:nth-child(2){border-color:#a95cff;box-shadow:0 0 17px #a95cff66,inset 0 0 20px #a95cff11}.contact-icon{font-size:28px;color:#fff;text-shadow:0 0 15px var(--pink)}.contact-card h3{font-size:12px;letter-spacing:.3em;font-style:italic;margin:10px 0}.contact-card a{font-size:14px;font-weight:750}.contact-card a:hover{color:#ffbaff}.social-row{display:flex;justify-content:center;gap:clamp(18px,4vw,48px);flex-wrap:wrap;margin:40px 0}.social-row a{font-size:11px;letter-spacing:.18em;font-weight:850}.social-row a:hover{color:#ff9cff;text-shadow:0 0 12px var(--pink)}footer{text-align:center;padding:24px;border-top:1px solid var(--line);font-size:9px;letter-spacing:.25em;color:#aa9bb8}
-@media(max-width:900px){.site-header{height:70px}.header-right{gap:10px}.menu-toggle{display:block}.main-nav{display:none;position:absolute;top:70px;left:0;right:0;padding:18px;background:#07040ef7;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:4px}.main-nav.open{display:flex}.main-nav a{text-align:center}.hero{padding-top:70px}.hero-art{inset:70px 0 0;height:calc(100% - 70px)}.about-layout{grid-template-columns:1fr;gap:35px}.chrome-smiley{width:min(58vw,300px)}.era-grid{gap:14px}.era-card{min-height:330px}.music-layout{grid-template-columns:1fr 1.2fr 1fr;gap:12px}.turntable{height:260px}.turntable:before{width:210px}.visual-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.site-header{padding:0 14px}.brand img{width:128px}.language button{padding:6px 7px}.hero{min-height:600px;height:82svh}.hero-art{object-position:center}.section{padding:105px 18px 75px;min-height:unset}.section-heading{margin-bottom:34px}.section-title{font-size:42px}.era-grid{grid-template-columns:1fr;max-width:390px;margin:auto}.era-card{min-height:390px}.music-layout{grid-template-columns:1fr;max-width:390px}.turntable{height:190px}.turntable:before{width:170px}.turntable:last-child{display:none}.music-center{padding:15px 0}.visual-grid{grid-template-columns:1fr 1fr;gap:9px}.visual-tile{height:200px}.contact-cards{grid-template-columns:1fr;margin-top:35px}.about-traits{gap:6px}.trait span{font-size:8px}.section-intro{font-size:13px}}
+.visual-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.visual-tile{height:260px;position:relative;overflow:hidden;border:1px solid #9c72c9;background:#0c0715;box-shadow:0 0 15px #a23dff33}.visual-tile img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.visual-tile:hover img{transform:scale(1.07)}.visual-tile span{position:absolute;bottom:0;left:0;right:0;padding:14px 12px;background:linear-gradient(transparent,#05020af0);font-size:10px;font-weight:850;letter-spacing:.22em}.visual-tags{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:28px}.visual-tags span{border:1px solid #c56aff99;border-radius:5px;padding:9px 16px;font-size:9px;letter-spacing:.2em;font-weight:850;box-shadow:0 0 8px #a23dff22}
 
-/* REFINED SECTION ART DIRECTION — HOME AND HEADER REMAIN UNCHANGED */
-.section{isolation:isolate}
-.section:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.52;background:radial-gradient(ellipse at 8% 52%,#7a1cff24,transparent 34%),radial-gradient(ellipse at 94% 42%,#087dff20,transparent 34%)}
-#about{background:radial-gradient(ellipse at 15% 50%,#7c27ff33,transparent 42%),radial-gradient(ellipse at 90% 45%,#143eff30,transparent 38%),#05020b}
-#about .about-layout{max-width:1180px;grid-template-columns:minmax(280px,.9fr) minmax(360px,1.1fr);gap:clamp(45px,7vw,105px)}
-#about .chrome-smiley{width:min(34vw,390px);background:radial-gradient(ellipse at 30% 18%,#fff 0 2%,#d9dfff 5%,#8e76ce 10%,#171027 18%,#f5eaff 23%,#34204d 31%,#07050d 42%,#c4c9ec 50%,#fff 54%,#29213d 61%,#090611 75%);box-shadow:inset -24px -28px 35px #000b,inset 13px 9px 22px #fff9,0 0 28px #d35cffbb,0 0 75px #4c83ff66;filter:saturate(1.15)}
-#about .chrome-smiley:before{inset:5%;border:2px solid #fff9;box-shadow:inset 0 0 25px #fff9,0 0 20px #c77aff}
-#about .eyes{height:30%;background:linear-gradient(90deg,#05030b,#a9bfff 18%,#07050c 38%,#fff 53%,#090611 75%);box-shadow:0 0 12px #fff,0 0 22px #b66bff}
-#about .smile{border-bottom-width:11px;border-color:#fff;filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 17px #d34cff)}
-#about .about-copy{max-width:620px}
-#about .about-copy .section-title{font-size:clamp(48px,6vw,78px);margin:4px 0 12px}
-#about .about-copy h3{font-size:clamp(13px,1.4vw,18px);letter-spacing:.28em;color:#f5eaff}
-#about .about-traits{gap:12px;margin-top:35px}
-#about .trait{border-top:1px solid #d98aff66;text-shadow:0 0 12px #c95cff44}
-#about .trait b{font-size:27px}
-.eras{background:radial-gradient(ellipse at 50% 25%,#35116eaa,transparent 65%),#03030a}
-.eras .section-heading{margin-bottom:42px}
-.era-card{min-height:410px;border-radius:8px;border-width:1.5px;box-shadow:0 0 18px #ff25d977,inset 0 0 24px #ff25d933}
-.era-card:nth-child(2){box-shadow:0 0 18px #a45cff88,inset 0 0 24px #a45cff33}
-.era-card:nth-child(3){box-shadow:0 0 18px #278dff88,inset 0 0 24px #278dff33}
-.era-card img{opacity:.94;transition:transform .7s,filter .7s}
-.era-card:hover img{transform:scale(1.06);filter:saturate(1.2)}
-.era-content{padding:28px 24px;text-shadow:0 0 14px #000}
-.era-name{font-size:clamp(21px,2.15vw,29px);text-shadow:0 0 14px #f06dff,0 2px 5px #000}
-.music-layout{max-width:1200px;gap:30px}
-.music-center{position:relative;min-height:370px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:25px 12px;background:radial-gradient(ellipse at center,#5d168b44,transparent 68%)}
-.music-center:before,.music-center:after{content:"";position:absolute;z-index:-1;top:0;bottom:0;width:34%;border:1px solid #c37aff66;transform:skewY(-8deg);background:linear-gradient(135deg,#fff1,#8d38ff22 40%,#00baff12);box-shadow:inset 0 0 30px #9e4cff44,0 0 20px #a64cff33}
-.music-center:before{left:-2%;border-radius:8px 28px 8px 28px}.music-center:after{right:-2%;border-radius:28px 8px 28px 8px;transform:skewY(8deg)}
-.turntable{height:360px;border-radius:4px;border-color:#c07cffaa;background:radial-gradient(circle at 50% 50%,#dbb7ff33,transparent 40%),linear-gradient(145deg,#160b29,#030208);box-shadow:0 0 26px #8d32c977,inset 0 0 28px #7b35c755}
-.turntable:before{width:min(78%,300px);background:repeating-radial-gradient(circle,#090611 0 2px,#d8c9ef 3px 4px,#24172f 5px 8px);box-shadow:0 0 25px #d9b5ff99,0 0 55px #4e8dff66,inset 0 0 20px #fff5}
-.turntable:after{width:66px;background:radial-gradient(circle,#fff 0 5%,#d5aaff 12%,#7926c9 35%,#090512 72%);box-shadow:0 0 24px #ed9aff}
-.music-center .coming{position:relative;z-index:1;font-size:clamp(23px,3vw,38px);letter-spacing:.12em;margin:25px 0 30px}
-.music-center .orbital{position:relative;z-index:1;width:240px;height:78px;border-color:#f2d8ff;box-shadow:0 0 15px #d84cff,inset 0 0 14px #d84cff}
-.music-center .platforms{position:relative;z-index:1;gap:25px}
-.music-center .platforms a{border:0;padding:12px 10px;text-shadow:0 0 10px #e78aff}
-.visual-grid{grid-template-columns:1.25fr .8fr 1fr 1fr .95fr;gap:12px;align-items:stretch}
-.visual-tile{height:280px;border:1px solid #bb80eeaa;box-shadow:0 0 16px #a23dff44,inset 0 0 18px #a23dff22}
-.visual-tile:nth-child(2){height:280px}.visual-tile:nth-child(3){border-color:#398effaa}.visual-tile:nth-child(4){border-color:#a78cffaa}.visual-tile:nth-child(5){border-color:#d58affaa}
-.visual-tile img{filter:saturate(1.13) contrast(1.04)}
-.visual-tile span{padding:16px 12px;background:linear-gradient(transparent,#05020af5);letter-spacing:.2em;text-shadow:0 0 8px #f4baff}
-.visual-tags span{border-radius:4px;border-color:#d68affaa;box-shadow:0 0 10px #a23dff44,inset 0 0 8px #a23dff22}
-.contact{background:radial-gradient(ellipse at 50% 45%,#40105e99,transparent 62%),radial-gradient(ellipse at 0% 80%,#6b1aff22,transparent 32%),#05020a}
+/* CONTACT — centered contact cards with chrome side ornaments */
+.contact{background:radial-gradient(ellipse at 50% 45%,#32104b88,transparent 62%),#05020a}
 .contact .inner{position:relative}
-.contact .inner:before{content:"✧";position:absolute;left:-4vw;top:35%;font-size:clamp(90px,16vw,210px);line-height:1;color:#d9caff;opacity:.72;text-shadow:0 0 12px #fff,0 0 30px #a33dff,0 0 60px #a33dff;pointer-events:none}
-.contact .inner:after{content:"";position:absolute;right:-4vw;top:24%;width:clamp(100px,17vw,220px);aspect-ratio:1;border:1px solid #d5b4ff99;border-radius:50%;background:repeating-radial-gradient(ellipse at center,transparent 0 10px,#c8a6ff55 11px 12px,transparent 13px 20px);box-shadow:0 0 25px #8b42ff55,inset 0 0 25px #8b42ff44;transform:rotate(-22deg);pointer-events:none}
-.contact-cards{position:relative;z-index:1;max-width:900px;gap:28px;margin:55px auto 35px}
-.contact-card{min-height:150px;padding:28px 22px;border-radius:5px;border-width:1.5px;background:linear-gradient(135deg,#160b25dd,#080510ee);box-shadow:0 0 20px #ff25d977,inset 0 0 25px #ff25d922}
-.contact-card:nth-child(2){box-shadow:0 0 20px #a95cff88,inset 0 0 25px #a95cff22}
-.contact-icon{font-size:34px}
-.social-row{position:relative;z-index:1;gap:clamp(18px,3vw,38px)}
-.social-row a{font-size:10px;text-shadow:0 0 10px #c47aff55}
-@media(max-width:1000px){.visual-grid{grid-template-columns:repeat(3,1fr)}.visual-tile{height:240px}.music-layout{grid-template-columns:1fr 1.1fr 1fr}.music-center:before,.music-center:after{width:25%}}
-@media(max-width:900px){#about .about-layout{grid-template-columns:1fr;gap:35px}#about .chrome-smiley{width:min(58vw,300px)}.music-layout{grid-template-columns:1fr 1fr}.music-center{grid-column:1/-1;grid-row:1}.turntable{height:230px}.contact .inner:before{left:-5vw;top:42%}.contact .inner:after{right:-5vw;top:28%}}
-@media(max-width:600px){.visual-grid{grid-template-columns:1fr 1fr}.visual-tile,.visual-tile:nth-child(2){height:190px}.visual-tile:first-child{grid-column:1/-1;height:220px}.music-layout{grid-template-columns:1fr;max-width:390px}.music-center{grid-column:auto;grid-row:auto;min-height:280px}.music-center:before,.music-center:after{display:none}.turntable{height:170px}.turntable:last-child{display:none}.contact .inner:before,.contact .inner:after{opacity:.22}.contact-card{min-height:130px}}
+.contact-ornament{position:absolute;top:80px;width:150px;height:270px;object-fit:contain;opacity:.9;pointer-events:none;filter:drop-shadow(0 0 16px #a34cff66)}
+.contact-ornament.left{left:-105px}
+.contact-ornament.right{right:-105px}
+.contact-cards{display:grid;grid-template-columns:repeat(2,minmax(240px,1fr));gap:24px;max-width:850px;margin:55px auto 35px;position:relative;z-index:1}
+.contact-card{padding:28px 22px;border:1px solid var(--pink);border-radius:12px;text-align:center;box-shadow:0 0 17px #ff25d966,inset 0 0 20px #ff25d911;background:#0b0613c9}
+.contact-card:nth-child(2){border-color:#a95cff;box-shadow:0 0 17px #a95cff66,inset 0 0 20px #a95cff11}
+.contact-icon{font-size:28px;color:#fff;text-shadow:0 0 15px var(--pink)}
+.contact-card h3{font-size:12px;letter-spacing:.3em;font-style:italic;margin:10px 0}
+.contact-card a{font-size:14px;font-weight:750}
+.contact-card a:hover{color:#ffbaff}
+.social-row{display:flex;justify-content:center;gap:clamp(18px,4vw,48px);flex-wrap:wrap;margin:40px 0}
+.social-row a{font-size:11px;letter-spacing:.18em;font-weight:850}
+.social-row a:hover{color:#ffbaff;text-shadow:0 0 12px var(--pink)}
 
+@media(max-width:1100px){
+ .site-header{padding:0 22px}.main-nav{gap:8px}.main-nav a{padding:9px 8px;font-size:10px}
+ .about-layout{grid-template-columns:minmax(0,1fr) minmax(300px,.8fr);gap:28px}
+ .about-art{max-width:430px}.era-grid{gap:14px}.era-card{min-height:350px}
+ .music-layout{grid-template-columns:minmax(120px,.65fr) minmax(280px,1.2fr) minmax(120px,.65fr);gap:12px}
+ .music-deck{height:260px}.visual-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.visual-tile{height:240px}
+ .contact-ornament{opacity:.3}
+}
+@media(max-width:900px){
+ .site-header{height:70px}.header-right{gap:10px}.menu-toggle{display:block}
+ .main-nav{display:none;position:absolute;top:70px;left:0;right:0;padding:18px;background:#07040ef7;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:4px}
+ .main-nav.open{display:flex}.main-nav a{text-align:center}.hero{padding-top:70px}.hero-art{inset:70px 0 0;height:calc(100% - 70px)}
+ .about-layout{grid-template-columns:1fr  .8fr;gap:22px}.about-art{max-width:340px}
+ .music-layout{grid-template-columns:1fr minmax(230px,1.2fr) 1fr}.music-deck{height:220px}
+ .contact-ornament{opacity:.18}
+}
+@media(max-width:650px){
+ .site-header{padding:0 14px}.brand img{width:128px}.language button{padding:6px 7px}
+ .hero{min-height:600px;height:82svh}.hero-art{object-position:center}
+ .section{padding:105px 18px 75px;min-height:unset}.section-heading{margin-bottom:34px}.section-title{font-size:42px}
+ .about-layout{grid-template-columns:1fr;gap:8px}.about-art{grid-row:1;max-width:260px;justify-self:center;margin-bottom:10px}
+ .about-copy .section-title{text-align:center}.about-lead{text-align:center;margin:0 auto 35px;max-width:520px}
+ .genre-heading{text-align:center}.genre-list{max-width:360px;margin:auto}.genre-list li{font-size:18px}
+ .era-grid{grid-template-columns:1fr;max-width:390px;margin:auto}.era-card{min-height:390px}
+ .music-layout{grid-template-columns:1fr;max-width:420px}.music-deck{display:none}.music-center{min-height:300px}
+ .visual-grid{grid-template-columns:1fr 1fr;gap:9px}.visual-tile{height:190px}.visual-tile:last-child{grid-column:1/-1}
+ .contact-cards{grid-template-columns:1fr;margin-top:35px}.contact-ornament{display:none}
+ .section-intro{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -87,11 +139,32 @@
 </header>
 <main>
 <section class="hero" id="home" aria-label="TOMASSON home"><img class="hero-art" src="assets/home-hero-clean.webp" alt="TOMASSON chrome logo, iridescent CD, neon orbit, magenta and blue clouds, and luminous horizon"><a class="hero-scroll" href="#about" aria-label="Scroll to About">⌄</a></section>
-<section class="section" id="about"><div class="inner about-layout"><div class="chrome-smiley" aria-hidden="true"><i class="eyes"></i><i class="eyes right"></i><i class="smile"></i></div><div class="about-copy"><div class="section-kicker" data-en="THE PROJECT" data-pt="O PROJETO">THE PROJECT</div><h2 class="section-title" data-en="ABOUT" data-pt="SOBRE">ABOUT</h2><h3 data-en="BEYOND THE SOUND." data-pt="ALÉM DO SOM.">BEYOND THE SOUND.</h3><p data-en="TOMASSON is an independent electronic music project focused on Trance, Eurodance and club culture from the early 2000s. It connects nostalgic melodies with a forward-looking electronic vision." data-pt="TOMASSON é um projeto independente de música eletrônica focado em Trance, Eurodance e na cultura club do início dos anos 2000. Conecta melodias nostálgicas a uma visão eletrônica voltada para o futuro.">TOMASSON is an independent electronic music project focused on Trance, Eurodance and club culture from the early 2000s. It connects nostalgic melodies with a forward-looking electronic vision.</p><p data-en="An anonymous identity. A world of chrome, light and movement. A journey inspired by the past, created for the future." data-pt="Uma identidade anônima. Um universo de cromo, luz e movimento. Uma jornada inspirada pelo passado, criada para o futuro.">An anonymous identity. A world of chrome, light and movement. A journey inspired by the past, created for the future.</p><div class="about-traits"><div class="trait"><b>◉</b><span data-en="ANONYMOUS PROJECT" data-pt="PROJETO ANÔNIMO">ANONYMOUS PROJECT</span></div><div class="trait"><b>◌</b><span>Y2K / RAVE AESTHETIC</span></div><div class="trait"><b>〰</b><span data-en="TRANCE CULTURE" data-pt="CULTURA TRANCE">TRANCE CULTURE</span></div></div></div></div></section>
+
+<section class="section about-section" id="about">
+  <div class="inner about-layout">
+    <div class="about-copy">
+      <h2 class="section-title" data-en="ABOUT" data-pt="SOBRE">ABOUT</h2>
+      <p class="about-lead" data-en="TOMASSON is an independent electronic music project. A journey through sound, memories and emotion." data-pt="TOMASSON é um projeto independente de música eletrônica. Uma jornada através do som, das memórias e da emoção.">TOMASSON is an independent electronic music project. A journey through sound, memories and emotion.</p>
+      <h3 class="genre-heading" data-en="MUSICAL GENRES" data-pt="GÊNEROS MUSICAIS">MUSICAL GENRES</h3>
+      <ul class="genre-list">
+        <li>Modern Trance / Neo-Trance</li><li>Acid Trance</li><li>Old-School Trance</li>
+        <li>Eurodance</li><li>Hard Trance</li><li>Melodic Trance</li>
+      </ul>
+    </div>
+    <img class="about-art" src="assets/about-smiley.webp" alt="Reflective chrome smiley with violet light streaks">
+  </div>
+</section>
 <section class="section eras" id="eras"><div class="inner"><div class="section-heading"><div class="section-kicker" data-en="THREE ERAS · ONE JOURNEY" data-pt="TRÊS ERAS · UMA JORNADA">THREE ERAS · ONE JOURNEY</div><h2 class="section-title" data-en="THE ERAS" data-pt="AS ERAS">THE ERAS</h2><p class="section-subtitle" data-en="THREE WORLDS. A CONTINUOUS JOURNEY." data-pt="TRÊS UNIVERSOS. UMA JORNADA CONTÍNUA.">THREE WORLDS. A CONTINUOUS JOURNEY.</p></div><div class="era-grid"><article class="era-card"><img src="assets/era-pink.webp" alt="Magenta chrome stars and pink clouds"><div class="era-content"><span class="era-number">ERA 01</span><div><div class="era-name">PINK</div><div class="era-tag">Y2K · EURODANCE · NOSTALGIA</div></div></div></article><article class="era-card"><img src="assets/era-dreams.webp" alt="Purple moon and dreamlike clouds"><div class="era-content"><span class="era-number">ERA 02</span><div><div class="era-name">MY DREAMS</div><div class="era-tag">DREAMS · EMOTION · ATMOSPHERE</div></div></div></article><article class="era-card"><img src="assets/era-rave.webp" alt="Blue rave crowd and laser lights"><div class="era-content"><span class="era-number">ERA 03</span><div><div class="era-name">DON’T LET THE MUSIC STOP</div><div class="era-tag">RAVE · ENERGY · MOVEMENT</div></div></div></article></div></div></section>
-<section class="section" id="music"><div class="inner"><div class="section-heading"><div class="section-kicker" data-en="SOUND IS THE DESTINATION" data-pt="O SOM É O DESTINO">SOUND IS THE DESTINATION</div><h2 class="section-title" data-en="MUSIC" data-pt="MÚSICA">MUSIC</h2><p class="section-subtitle" data-en="RELEASES, EPS AND MORE." data-pt="LANÇAMENTOS, EPS E MAIS.">RELEASES, EPS AND MORE.</p></div><div class="music-layout"><div class="turntable"><span class="deck-label">TOMASSON · VINYL 01</span><i class="deck-arm"></i></div><div class="music-center"><div class="coming">[ COMING SOON ]</div><div class="orbital"></div><div class="platforms"><a href="https://tomassonmusic.bandcamp.com/" target="_blank" rel="noopener">BANDCAMP</a><a href="https://soundcloud.com/" target="_blank" rel="noopener">SOUNDCLOUD</a><a href="https://youtube.com/" target="_blank" rel="noopener">YOUTUBE</a></div></div><div class="turntable"><span class="deck-label">NEW MEMORIES · SIDE B</span><i class="deck-arm"></i></div></div></div></section>
-<section class="section" id="visuals"><div class="inner"><div class="section-heading"><div class="section-kicker" data-en="IMAGE · MOTION · IDENTITY" data-pt="IMAGEM · MOVIMENTO · IDENTIDADE">IMAGE · MOTION · IDENTITY</div><h2 class="section-title" data-en="VISUALS" data-pt="VISUAIS">VISUALS</h2><p class="section-intro" data-en="A visual universe shaped by Y2K aesthetics, rave culture, chrome surfaces and digital nostalgia." data-pt="Um universo visual moldado pela estética Y2K, cultura rave, superfícies cromadas e nostalgia digital.">A visual universe shaped by Y2K aesthetics, rave culture, chrome surfaces and digital nostalgia.</p></div><div class="visual-grid"><div class="visual-tile"><img src="assets/era-pink.webp" alt="Magenta neon and chrome-inspired visual world"><span>ART DIRECTION</span></div><div class="visual-tile visual-cd"><img src="assets/home-hero-clean.webp" alt="Iridescent compact disc and chrome reflections"><span>Y2K OBJECTS</span></div><div class="visual-tile"><img src="assets/era-rave.webp" alt="Blue lights and rave crowd"><span>RAVE CULTURE</span></div><div class="visual-tile"><img src="assets/era-dreams.webp" alt="Dreamlike purple clouds and moon"><span>DREAMSCAPES</span></div><div class="visual-tile visual-chrome"><img src="assets/home-hero-clean.webp" alt="Chrome surfaces and neon atmosphere"><span>CHROME / NOSTALGIA</span></div></div><div class="visual-tags"><span>Y2K</span><span>RAVE</span><span>TRANCE</span><span>CLUB CULTURE</span><span>EARLY 2000s</span><span>NOSTALGIA</span></div></div></section>
-<section class="section contact" id="contact"><div class="inner"><div class="section-heading"><div class="section-kicker" data-en="GET IN TOUCH" data-pt="FALE CONOSCO">GET IN TOUCH</div><h2 class="section-title" data-en="CONTACT" data-pt="CONTATO">CONTACT</h2><p class="section-intro" data-en="BOOKING, PRESS AND GENERAL ENQUIRIES." data-pt="BOOKING, IMPRENSA E CONSULTAS GERAIS.">BOOKING, PRESS AND GENERAL ENQUIRIES.</p></div><div class="contact-cards"><div class="contact-card"><div class="contact-icon">▣</div><h3>BOOKING</h3><a href="mailto:booking@tomassonmusic.com">booking@tomassonmusic.com</a></div><div class="contact-card"><div class="contact-icon">✉</div><h3 data-en="CONTACT" data-pt="CONTATO">CONTACT</h3><a href="mailto:contact@tomassonmusic.com">contact@tomassonmusic.com</a></div></div><div class="social-row"><a href="https://instagram.com/" target="_blank" rel="noopener">INSTAGRAM</a><a href="https://tiktok.com/" target="_blank" rel="noopener">TIKTOK</a><a href="https://x.com/" target="_blank" rel="noopener">X</a><a href="https://youtube.com/" target="_blank" rel="noopener">YOUTUBE</a><a href="https://soundcloud.com/" target="_blank" rel="noopener">SOUNDCLOUD</a><a href="https://tomassonmusic.bandcamp.com/" target="_blank" rel="noopener">BANDCAMP</a></div></div></section>
+<section class="section" id="music"><div class="inner"><div class="section-heading"><div class="section-kicker" data-en="SOUND IS THE DESTINATION" data-pt="O SOM É O DESTINO">SOUND IS THE DESTINATION</div><h2 class="section-title" data-en="MUSIC" data-pt="MÚSICA">MUSIC</h2><p class="section-subtitle" data-en="RELEASES, EPS AND MORE." data-pt="LANÇAMENTOS, EPS E MAIS.">RELEASES, EPS AND MORE.</p></div><div class="music-layout"><img class="music-deck" src="assets/music-left-deck.webp" alt="Iridescent chrome music deck"><div class="music-center"><div class="coming">[ COMING SOON ]</div><div class="orbital"></div><div class="platforms"><a href="https://tomassonmusic.bandcamp.com/" target="_blank" rel="noopener"><span class="platform-icon">◩</span>BANDCAMP</a><a href="https://soundcloud.com/" target="_blank" rel="noopener"><span class="platform-icon">☁</span>SOUNDCLOUD</a><a href="https://youtube.com/" target="_blank" rel="noopener"><span class="platform-icon">▶</span>YOUTUBE</a></div></div><img class="music-deck" src="assets/music-right-deck.webp" alt="Iridescent chrome music deck"></div></div></section>
+<section class="section" id="visuals"><div class="inner"><div class="section-heading"><div class="section-kicker" data-en="IMAGE · MOTION · IDENTITY" data-pt="IMAGEM · MOVIMENTO · IDENTIDADE">IMAGE · MOTION · IDENTITY</div><h2 class="section-title" data-en="VISUALS" data-pt="VISUAIS">VISUALS</h2><p class="section-intro" data-en="A visual universe shaped by Y2K aesthetics, rave culture, chrome surfaces and digital nostalgia." data-pt="Um universo visual moldado pela estética Y2K, cultura rave, superfícies cromadas e nostalgia digital.">A visual universe shaped by Y2K aesthetics, rave culture, chrome surfaces and digital nostalgia.</p></div>
+<div class="visual-grid">
+  <div class="visual-tile"><img src="assets/visual-art-direction.webp" alt="Magenta neon highway at night"><span>ART DIRECTION</span></div>
+  <div class="visual-tile"><img src="assets/visual-y2k-objects.webp" alt="Iridescent compact disc"><span>Y2K OBJECTS</span></div>
+  <div class="visual-tile"><img src="assets/visual-rave-culture.webp" alt="Neon-lit bridge and rave architecture"><span>RAVE CULTURE</span></div>
+  <div class="visual-tile"><img src="assets/visual-dreamscapes.webp" alt="Purple dreamlike clouds"><span>DREAMSCAPES</span></div>
+  <div class="visual-tile"><img src="assets/visual-chrome-nostalgia.webp" alt="Iridescent glass and chrome reflections"><span>CHROME / NOSTALGIA</span></div>
+</div><div class="visual-tags"><span>Y2K</span><span>RAVE</span><span>TRANCE</span><span>CLUB CULTURE</span><span>EARLY 2000s</span><span>NOSTALGIA</span></div></div></section>
+<section class="section contact" id="contact"><div class="inner"><img class="contact-ornament left" src="assets/contact-star.webp" alt=""><img class="contact-ornament right" src="assets/contact-globe.webp" alt=""><div class="section-heading"><div class="section-kicker" data-en="GET IN TOUCH" data-pt="FALE CONOSCO">GET IN TOUCH</div><h2 class="section-title" data-en="CONTACT" data-pt="CONTATO">CONTACT</h2><p class="section-intro" data-en="BOOKING, PRESS AND GENERAL ENQUIRIES." data-pt="BOOKING, IMPRENSA E CONSULTAS GERAIS.">BOOKING, PRESS AND GENERAL ENQUIRIES.</p></div><div class="contact-cards"><div class="contact-card"><div class="contact-icon">▣</div><h3>BOOKING</h3><a href="mailto:booking@tomassonmusic.com">booking@tomassonmusic.com</a></div><div class="contact-card"><div class="contact-icon">✉</div><h3 data-en="CONTACT" data-pt="CONTATO">CONTACT</h3><a href="mailto:contact@tomassonmusic.com">contact@tomassonmusic.com</a></div></div><div class="social-row"><a href="https://instagram.com/" target="_blank" rel="noopener">INSTAGRAM</a><a href="https://tiktok.com/" target="_blank" rel="noopener">TIKTOK</a><a href="https://x.com/" target="_blank" rel="noopener">X</a><a href="https://youtube.com/" target="_blank" rel="noopener">YOUTUBE</a><a href="https://soundcloud.com/" target="_blank" rel="noopener">SOUNDCLOUD</a><a href="https://tomassonmusic.bandcamp.com/" target="_blank" rel="noopener">BANDCAMP</a></div></div></section>
 </main><footer>© TOMASSON · INDEPENDENT ELECTRONIC MUSIC PROJECT</footer>
 <script>
 const nav=document.getElementById('mainNav'),menu=document.getElementById('menuToggle');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});
